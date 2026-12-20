@@ -1,12 +1,16 @@
 # Amber Kestrel — Valley Post Run
 
+[![make.fun](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/shenchuan11/amber-kestrel-flight-game/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/shenchuan11/amber-kestrel-flight-game/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200)
+
 An original, complete flight game that plays offline in a desktop browser
 from plain static files. You fly the mail in a little orange Kestrel over a
 patchwork valley: thread every glowing post-ring, manage fuel and cargo,
 ride out wind-shear squalls, then land on runway 36 and be judged on the
 touchdown like a check pilot would.
 
-Built for the make.fun bounty **"Make the best flight game"**
+Built for the make.fun bounty [**"Make the best flight game"**](https://make.fun/bounty/best-flight-game-20261219-1200)
 (`best-flight-game-20261219-1200`). All art is drawn on canvas, all sound is
 synthesised with WebAudio; no network requests, no libraries, no assets.
 
