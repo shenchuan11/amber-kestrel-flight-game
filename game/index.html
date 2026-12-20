@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber Kestrel — Valley Post Run</title>
+<meta name="description" content="An original offline flight game: fly the mail over a patchwork valley, thread the post-rings, dodge wind shear, and land gently.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-label="Amber Kestrel flight view"></canvas>
+
+<section id="menu" class="overlay">
+  <div class="card menu-card">
+    <p class="eyebrow">AMBER VALLEY AIR POST · EST. 1962</p>
+    <h1>Amber Kestrel</h1>
+    <p class="subtitle">Valley Post Run</p>
+    <p class="lede">You fly the mail in a little orange Kestrel. Thread every glowing
+      post-ring over the patchwork valley, mind your fuel and the squalls,
+      then grease her onto runway 36. The valley is watching your landing.</p>
+    <div id="mission-list" class="mission-list"></div>
+    <button id="start-button" class="primary">▶ &nbsp;Take off</button>
+    <div class="controls-grid">
+      <div><kbd>W</kbd><kbd>S</kbd> / <kbd>↑</kbd><kbd>↓</kbd><span>pitch</span></div>
+      <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><span>bank &amp; turn</span></div>
+      <div><kbd>Shift</kbd><kbd>Ctrl</kbd> / wheel<span>throttle</span></div>
+      <div><kbd>G</kbd><span>landing gear</span></div>
+      <div><kbd>F</kbd><span>flaps</span></div>
+      <div><kbd>Space</kbd><span>air / wheel brake</span></div>
+      <div><kbd>C</kbd><span>chase / cockpit camera</span></div>
+      <div>drag mouse<span>steer</span></div>
+      <div><kbd>P</kbd><span>pause</span></div>
+      <div><kbd>R</kbd><span>restart sortie</span></div>
+      <div><kbd>M</kbd><span>mute</span></div>
+      <div><kbd>I</kbd><span>invert pitch</span></div>
+    </div>
+    <p class="fineprint">Approach at 60–70 kt with gear down and flaps out. Two white,
+      two red on the PAPI means you are on the glidepath. Inside a squall the
+      headwind dies — full power, nose level, ride it out.</p>
+  </div>
+</section>
+
+<section id="pause" class="overlay hidden">
+  <div class="card small-card">
+    <h2>Paused</h2>
+    <p>The mail can wait a moment.</p>
+    <button id="resume-button" class="primary">Resume flight</button>
+    <button id="pause-restart-button">Restart sortie</button>
+    <button id="pause-menu-button">Back to the hangar</button>
+    <p class="fineprint"><kbd>W</kbd><kbd>S</kbd> pitch · <kbd>A</kbd><kbd>D</kbd> bank ·
+      <kbd>Shift</kbd>/<kbd>Ctrl</kbd> throttle · <kbd>G</kbd> gear · <kbd>F</kbd> flaps ·
+      <kbd>Space</kbd> brake · <kbd>C</kbd> camera</p>
+  </div>
+</section>
+
+<section id="debrief" class="overlay hidden">
+  <div class="card small-card">
+    <p class="eyebrow">SORTIE DEBRIEF</p>
+    <h2 id="debrief-title">Mail delivered</h2>
+    <p id="debrief-detail"></p>
+    <table id="debrief-table"></table>
+    <p id="debrief-grade" class="grade"></p>
+    <button id="again-button" class="primary">Fly it again</button>
+    <button id="next-button">Next sortie</button>
+    <button id="debrief-menu-button">Back to the hangar</button>
+  </div>
+</section>
+
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

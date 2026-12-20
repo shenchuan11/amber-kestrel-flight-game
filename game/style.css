@@ -1,0 +1,231 @@
+/* style.css — hangar-menu styling for Amber Kestrel. The flight itself is
+   drawn on the full-screen canvas; these are the paper-and-brass cards. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1622;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #21303f;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(9, 20, 34, 0.18), rgba(9, 20, 34, 0.44));
+  z-index: 5;
+}
+
+.hidden { display: none !important; }
+
+/* Debrief card sits to the right so the parked Kestrel stays in frame. */
+#debrief { justify-content: flex-end; padding-right: 42px; }
+
+.card {
+  background: linear-gradient(180deg, #fff8e9, #f7ead0);
+  border: 3px solid #21303f;
+  border-radius: 20px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #ffd76a;
+  padding: 18px 30px 16px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.menu-card { width: min(880px, 96vw); }
+.small-card { width: min(520px, 94vw); }
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.32em;
+  font-size: 12px;
+  font-weight: 800;
+  color: #b34f18;
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-size: clamp(40px, 6vw, 60px);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #21303f;
+  text-shadow: 0 3px 0 #ffd76a;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(19px, 2.6vw, 27px);
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #177e7a;
+}
+
+h2 { margin: 4px 0 8px; font-size: 34px; font-weight: 900; }
+
+.lede {
+  margin: 9px auto 12px;
+  max-width: 660px;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.mission {
+  text-align: left;
+  background: #fffdf6;
+  border: 2.5px solid #c9b995;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.08s ease, border-color 0.08s ease;
+}
+
+.mission:hover { transform: translateY(-2px); }
+.mission.selected {
+  border-color: #d96a24;
+  background: #fff3d9;
+  box-shadow: 0 0 0 3px #ffd76a;
+}
+
+.mission h3 { margin: 0 0 6px; font-size: 17px; font-weight: 900; }
+.mission p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.4; color: #4a5a68; }
+.mission .goal { font-weight: 800; color: #177e7a; font-size: 13px; }
+.mission .best { font-weight: 700; color: #b34f18; font-size: 12.5px; }
+
+button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: #21303f;
+  background: #fffdf6;
+  border: 2.5px solid #21303f;
+  border-radius: 12px;
+  padding: 11px 22px;
+  margin: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #21303f;
+}
+
+button:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #21303f; }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #21303f; }
+
+button.primary {
+  background: linear-gradient(180deg, #ffc93c, #f5a623);
+  font-size: 20px;
+  padding: 13px 38px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px 16px;
+  margin: 13px auto 4px;
+  max-width: 780px;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.controls-grid span { margin-left: 7px; color: #4a5a68; font-weight: 600; }
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  padding: 2px 6px;
+  margin-right: 3px;
+  background: #21303f;
+  color: #fff8e9;
+  border-radius: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #0b141f;
+}
+
+.fineprint {
+  margin: 12px auto 0;
+  max-width: 700px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #61707e;
+}
+
+#debrief-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 6px;
+  font-size: 15.5px;
+}
+
+#debrief-table td {
+  padding: 6px 8px;
+  border-bottom: 1.5px dashed #c9b995;
+  text-align: left;
+}
+
+#debrief-table td:last-child {
+  text-align: right;
+  font-family: ui-monospace, monospace;
+  font-weight: 800;
+}
+
+#debrief-table tr.total td {
+  border-bottom: none;
+  border-top: 2.5px solid #21303f;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.grade {
+  font-size: 21px;
+  font-weight: 900;
+  color: #b34f18;
+  margin: 8px 0 14px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 148px;
+  transform: translateX(-50%);
+  background: rgba(8, 24, 20, 0.88);
+  color: #c9ffe2;
+  border: 1.5px solid rgba(57, 224, 140, 0.7);
+  border-radius: 11px;
+  padding: 10px 20px;
+  font-weight: 800;
+  z-index: 6;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .mission-list { grid-template-columns: 1fr; }
+  .controls-grid { grid-template-columns: repeat(2, 1fr); }
+}
