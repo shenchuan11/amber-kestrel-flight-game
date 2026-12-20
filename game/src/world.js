@@ -42,6 +42,12 @@ export function riverXAt(z) {
   return -1750 + Math.sin(z * 0.00045) * 420 + Math.sin(z * 0.0013) * 120;
 }
 
+export function inLake(x, z, pad = 0) {
+  const lx = (x - 2250) / (760 + pad);
+  const lz = (z + 500) / (500 + pad);
+  return lx * lx + lz * lz <= 1;
+}
+
 export function buildWorld(mission) {
   const rand = seededRandom(mission.seed * 7919 + 13);
   const mountains = [];
@@ -73,12 +79,13 @@ export function buildWorld(mission) {
   }
 
   const trees = [];
-  for (let i = 0; i < 700; i++) {
+  for (let i = 0; i < 820; i++) {
     const x = (rand() - 0.5) * 7600;
     const z = -4200 + rand() * 7600;
-    if (Math.abs(x - RUNWAY.x) < 130 && z > -700 && z < 1500) continue;
-    if (Math.abs(x - riverXAt(z)) < 90) continue;
-    trees.push({ x, z, size: 9 + rand() * 13, tone: rand() });
+    if (Math.abs(x - RUNWAY.x) < 150 && z > -700 && z < 1500) continue;
+    if (Math.abs(x - riverXAt(z)) < 110) continue;
+    if (inLake(x, z, 85)) continue;
+    trees.push({ x, z, size: 9 + rand() * 14, tone: rand() });
   }
 
   const clouds = [];

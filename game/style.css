@@ -36,21 +36,25 @@ html, body {
 .hidden { display: none !important; }
 
 /* Debrief card sits to the right so the parked Kestrel stays in frame. */
-#debrief { justify-content: flex-end; padding-right: 42px; }
+#debrief {
+  justify-content: flex-end;
+  padding-right: 36px;
+  background: linear-gradient(90deg, rgba(9, 20, 34, 0.0) 0%, rgba(9, 20, 34, 0.14) 52%, rgba(9, 20, 34, 0.42) 100%);
+}
 
 .card {
   background: linear-gradient(180deg, #fff8e9, #f7ead0);
   border: 3px solid #21303f;
   border-radius: 20px;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #ffd76a;
-  padding: 18px 30px 16px;
-  max-height: calc(100vh - 36px);
+  padding: 18px 26px 16px;
+  max-height: calc(100vh - 32px);
   overflow-y: auto;
   text-align: center;
 }
 
 .menu-card { width: min(880px, 96vw); }
-.small-card { width: min(520px, 94vw); }
+.small-card { width: min(440px, 94vw); }
 
 .eyebrow {
   margin: 0;

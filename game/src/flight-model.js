@@ -23,6 +23,7 @@ export function createFlight(mission) {
     vs: 0,
     fuel: mission.fuel,
     gearDown: false, flaps: 0, braking: false,
+    gearVisual: 0, flapsVisual: 0,
     ringIndex: 0, ringsPassed: 0,
     score: 0, time: 0,
     damage: 0, cargo: 100,
@@ -56,13 +57,16 @@ export function stepFlight(state, mission, input, dt) {
   // --- controls: pitch and bank ease toward the pilot's input, and the
   // wings self-level gently when the stick is released.
   const pitchTarget = input.pitch * 24 * DEG;
-  state.pitch += (pitchTarget - state.pitch) * Math.min(1, dt * 2.6);
+  state.pitch += (pitchTarget - state.pitch) * Math.min(1, dt * 3.1);
   if (input.bank !== 0) {
-    state.bank = clamp(state.bank + input.bank * 95 * DEG * dt, -62 * DEG, 62 * DEG);
+    state.bank = clamp(state.bank + input.bank * 102 * DEG * dt, -62 * DEG, 62 * DEG);
   } else {
-    state.bank += (0 - state.bank) * Math.min(1, dt * 1.1);
+    state.bank += (0 - state.bank) * Math.min(1, dt * 1.35);
   }
   state.throttle = clamp(state.throttle + input.throttleRate * dt, 0, 1);
+  // Smooth mechanical transitions for landing gear and flaps.
+  state.gearVisual += ((state.gearDown ? 1 : 0) - (state.gearVisual ?? 0)) * Math.min(1, dt * 4.2);
+  state.flapsVisual += ((state.flaps > 0 ? 1 : 0) - (state.flapsVisual ?? 0)) * Math.min(1, dt * 3.6);
 
   // --- wind shear: inside a squall cell the headwind collapses (airspeed
   // bleeds away) and a downdraught pushes the aircraft at the ground.
@@ -115,11 +119,15 @@ export function stepFlight(state, mission, input, dt) {
     state.heading = wrapAngle(state.heading + turnRate * dt);
   }
 
-  // --- vertical speed from flight path, lift deficit and shear sink.
+  // --- vertical speed from flight path, lift deficit, ground effect and shear sink.
   const liftDeficit = state.stall ? (stallSpeed(state) - state.speed) * 0.55 : 0;
-  const flapLift = state.flaps > 0 && state.speed > 24 ? 0.8 : 0;
+  const flapLift = state.flaps > 0 && state.speed > 24 ? 0.85 : 0;
+  const aglNow = Math.max(0, state.y - terrainHeight(state.x, state.z));
+  const groundEffect = state.mode === 'flying' && aglNow < 16 && state.speed > 22 && state.vs < 0
+    ? (1 - aglNow / 16) * Math.min(1.15, Math.abs(state.vs) * 0.34)
+    : 0;
   state.vs = state.mode === 'flying'
-    ? Math.sin(state.pitch) * state.speed - liftDeficit + flapLift + shearSink
+    ? Math.sin(state.pitch) * state.speed - liftDeficit + flapLift + shearSink + groundEffect
     : 0;
 
   // --- move through the world (wind pushes the ground track).

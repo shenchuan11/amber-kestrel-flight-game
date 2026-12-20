@@ -263,12 +263,12 @@ function showDebrief() {
 }
 
 function drawFrame(now) {
-  const view = makeView(window.innerWidth, window.innerHeight, state);
+  const view = makeView(window.innerWidth, window.innerHeight, state, screen === 'debrief' ? 0.34 : 0.5);
   const cam = state.mode === 'ended' && state.result && !state.result.success && state.damage >= 100
     ? 'none' : camera;
   drawScene(ctx, view, state, mission, world, cam, now / 1000);
   drawParticles(view);
-  if (screen !== 'menu') drawHud(ctx, view, state, mission, camera, now / 1000);
+  if (screen === 'flying' || screen === 'paused') drawHud(ctx, view, state, mission, camera, now / 1000);
   if (toastUntil && now > toastUntil) {
     toastEl.classList.add('hidden');
     toastUntil = 0;
@@ -329,7 +329,7 @@ function setupShotScene(name) {
     pose(1, {
       x: -72, y: 64, z: -640, heading: 6 * DEG, bank: 4 * DEG, pitch: -3.2 * DEG,
       speed: 33, throttle: 0.36, fuel: 52, time: 284, score: 6000,
-      ringIndex: 6, ringsPassed: 6, gearDown: true, flaps: 1, vs: -2.4,
+      ringIndex: 6, ringsPassed: 6, gearDown: true, gearVisual: 1, flaps: 1, flapsVisual: 1, vs: -2.4,
       message: 'Finals: gear down, flaps out, 64 kt — two white, two red',
     });
   } else if (name === 'storm') {
@@ -341,9 +341,9 @@ function setupShotScene(name) {
     });
   } else if (name === 'debrief') {
     pose(0, {
-      x: 3, y: 1.6, z: 430, heading: 0, bank: 0, pitch: 0,
+      x: 0, y: 1.6, z: 430, heading: 0, bank: 0, pitch: 0,
       speed: 0, throttle: 0, fuel: 63, time: 196, score: 0,
-      ringIndex: 4, ringsPassed: 4, gearDown: true, flaps: 1, mode: 'ended',
+      ringIndex: 4, ringsPassed: 4, gearDown: true, gearVisual: 1, flaps: 1, flapsVisual: 1, mode: 'ended',
       message: '',
     });
     state.touchdown = {
